@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Open Maatu</title><link rel="stylesheet" href="/css/v0.css">
+<main class="page-shell"><h1>ಮಾತು maatu.</h1><p id="opening" role="status">Opening your demonstration…</p></main>
+<script>
+(async()=>{
+  const key=location.hash.slice(1);
+  history.replaceState(null,'','/demo.html');
+  try{
+    const result=key?await fetch('/api/demo/start',{method:'POST',body:key}):await fetch('/api/session',{cache:'no-store'});
+    if(result.ok){location.replace('/home.html');return;}
+  }catch{}
+  document.querySelector('#opening').textContent='Use the browser window opened by the Maatu launcher. If that session was closed, restart the launcher.';
+})();
+</script></html>

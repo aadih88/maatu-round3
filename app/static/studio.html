@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording Studio | Maatu</title><link rel="stylesheet" href="/css/v0.css"><link rel="stylesheet" href="/css/emergent.css"><link rel="stylesheet" href="/css/rooms.css"></head>
+<body class="studio-page"><header class="top site-header"><a class="brand" href="/"><span lang="kn">ಮಾತು</span><span class="brand-word">maatu<span class="brand-period">.</span></span></a><strong>Curator</strong><nav><a href="/home.html">Home</a> · <a href="/home.html#contributions">My Contributions</a> · <a href="/studio.html" aria-current="page">Studio</a> · <a href="/home.html#settings">Settings</a></nav></header><main class="page-shell">
+<h1>Recording Studio</h1><label><input type="checkbox" id="spokenStudio"> Spoken Studio guide</label>
+<ol class="steps" aria-label="Lesson creation"><li>Consent</li><li>Record</li><li>Review</li><li>Publish</li></ol>
+<section class="studio-sheet">
+<p id="audience" class="audience"></p>
+<form id="grant" class="consent-card" hidden><p class="eyebrow">Recording Studio</p><h2 class="title-md">Before you begin</h2>
+<label>Speaker’s chosen name or alias <input name="speaker" list="speakers" maxlength="60" required></label><datalist id="speakers"></datalist>
+<details id="setupOptions"><summary>Topic, language and destination</summary><label>Capture guidance <select name="category"><option>A word or expression</option><option>Something you would naturally say</option><option>A story or explanation</option><option>A conversation</option></select></label>
+<p>Record one speaker only. For conversation material, share your own turn.</p>
+<label>Topic or title (optional) <input name="title" maxlength="100"></label>
+
+<label>Spoken explanation language <select name="language"><option>English</option><option>Hindi</option><option>Kannada</option></select></label>
+<label>Destination <select id="destination"><option>Create new material</option><option>Add to a collection or starter lesson</option></select></label>
+<div id="picker" hidden><label>Search collections and starter phrases <input id="findTarget" type="search"></label><div id="matches"></div><p id="chosen"></p></div>
+<label><input id="addContext" type="checkbox"> Record overall context after the expression</label><label>Collection (optional) <input name="collection" maxlength="100"></label>
+</details><p>The speaker can ask the device operator to withdraw playback or erase the lesson.</p>
+<p><label><input name="permission" type="checkbox" required> The speaker agreed to record or supply their recorded permission.</label></p>
+<p><label><input name="practice" type="checkbox" required> The speaker permits recording, edited practice clips and lesson playback for this audience.</label></p>
+<div id="stage" hidden><p><label><input name="stage" type="checkbox"> The speaker permits stage playback.</label></p>
+<p><label><input name="filming" type="checkbox"> The speaker permits organizer filming and distribution. Local erasure cannot remove footage.</label></p></div>
+<label>Recording language <select id="speechLanguage"><option value="kn">Kannada</option><option value="en">English</option><option value="hi">Hindi</option></select></label><label>Lesson generation <select id="processingProvider"></select></label><p id="selfScope" hidden><label><input name="self_audio" type="checkbox"> I am the only speaker. I want Gemini to process a selected recording of my own nonprivate voice.</label></p><p id="hostAudioScope" hidden><label><input name="hosted_public_audio" type="checkbox"> Use Gemini for this pre-cleared public import. The speaker authorizes sending these excerpts to Google for transcript and meaning suggestions.</label></p><p id="hostScope" hidden><label><input name="hosted_public_text" type="checkbox"> This material is public and nonprivate. The speaker explicitly authorizes sending the reviewed public text to Gemini.</label></p><details><summary>Additional playback permissions</summary><p><label><input name="complete_playback" type="checkbox"> The speaker also permits complete source playback if every interval is approved.</label></p><p><label><input name="backup" type="checkbox"> The speaker separately permits a backup demonstration video.</label></p></details><p id="localScope"><label><input name="local_analysis" type="checkbox"> Allow on-device speech analysis for word timing and local suggestions.</label></p><p id="setupProvider" role="status"></p><button class="primary" type="submit">Begin capture</button></form>
+<section id="grantReview" hidden><h2>Confirm the speaker’s permission</h2><p id="grantScope"></p>
+<p>Listen to the saved statement. If the words are unclear or omit a permission below, start a new contribution with the correct scope.</p>
+<audio id="grantPlayer" controls aria-label="Recorded permission"></audio>
+<button id="playGrant" hidden>Listen to recorded permission</button> <button id="confirmGrant" class="primary" disabled>I heard permission for this scope</button> <a href="/studio.html">Start again with different permission</a></section>
+<div id="take" class="capture recording" hidden><p id="providerNotice" role="status"></p><p id="takeCount" class="eyebrow"></p><h2 id="stepTitle"></h2><p id="instruction"></p>
+<button hidden id="skipContext">Continue without a general context recording</button> <button class="primary mic-xl" id="record">Record</button> <button id="pauseTake" hidden>Pause</button> <output id="timer"></output> <canvas hidden id="liveLevel" width="440" height="64" aria-label="Recent microphone levels"></canvas><meter hidden id="level" min="0" max="1" aria-label="Microphone level"></meter> <button id="redoTake" hidden>Redo take</button>
+<label id="authorizeTake" hidden><input type="checkbox" id="myTake"> I authorize sending this exact take of my own nonprivate voice to Google Gemini. It contains no private family material.</label><audio id="takePreview" aria-label="Take preview" hidden controls></audio> <button class="primary" id="use" hidden>Use take</button>
+<div id="batchTools" hidden><label>Optional local batch package <input id="batchFile" type="file" accept=".json"></label><label id="batchSpeaker" hidden><input id="batchConfirmed" type="checkbox"> The recorded grant covers the only speaker in this original.</label></div><div id="importTools">
+
+<label>Import approved audio <input id="importFile" type="file" accept=".wav,.mp3,.m4a,.ogg,.webm"></label></div></div>
+<div id="review" hidden><p class="eyebrow">Review your recording</p><h2>Listen, then approve.</h2>
+<div id="processing" role="status" hidden><p id="processingText"></p><button id="cancelProcessing">Continue manually</button></div>
+<div id="reviewBody" class="ws review-workspace"><aside class="expression-index"><div class="source-overview ws-wave card-soft"><canvas id="overviewWave" width="800" height="84"></canvas><div id="overviewRegions"></div></div><ol class="ws-list" id="expressionList"></ol><label class="mobile-picker">Expression <select id="partTabs"></select></label><p id="reviewProgress"></p><p id="nextHint"></p><button id="reviewGroup">Listen and review together</button> <button class="primary" id="toApproval">Preview and publish</button></aside><section class="expression-panel ws-panel card"><p id="currentSpan" class="eyebrow"></p>
+<button id="listenPart" class="play-xl">Play expression</button><p id="partHint" aria-live="polite"></p>
+<section id="annotation"><p id="regionHeading" hidden></p>
+<p id="wordsView" class="translit"></p><p class="eyebrow">Suggested meaning</p><p id="meaningView" class="generated-meaning"></p>
+<p id="compilerStatus" role="status"></p><button hidden id="compileAll">Retry suggestions</button>
+<audio id="notePlayer" aria-label="Recorded expression meaning" controls hidden></audio><button id="recordNote" title="The consented speaker can replace this meaning with a recording.">Correct meaning by voice</button><details id="corrections"><summary>Correct text</summary>
+<label>Roman transliteration <input id="itemRoman" maxlength="1200"></label><label>Meaning <textarea id="itemCue" rows="2" maxlength="220" placeholder="Give a short meaning or record it below"></textarea></label>
+<details id="transcriptBox"><summary>Transcription (optional)</summary><label>Words heard<textarea id="itemTranscript" maxlength="1200" rows="2"></textarea></label></details>
+<label>Import spoken meaning <input id="importNote" type="file" accept=".wav,.mp3,.m4a,.ogg,.webm"></label>
+<label>Accepted target-language forms (optional, comma-separated)<input id="acceptedForms" maxlength="640"></label><label>Expression label (optional)<input id="itemName" maxlength="100"></label></details>
+<div id="unitReview"></div><div id="itemExtras"></div></section>
+<button class="primary" id="keep" style="width:100%">Approve and next</button> <button id="exclude">Exclude</button>
+<button id="editAudio">Edit audio</button><dialog class="sheet" id="editTools" aria-labelledby="editTitle"><h2 id="editTitle">Edit audio</h2>
+<details id="originalTools"><summary>Listen to complete recording</summary><button id="whole">Use whole recording as one expression</button><audio id="original" controls preload="metadata" aria-label="Complete original expression"></audio></details>
+<div class="timeline" aria-hidden="true"><canvas id="wave" width="800" height="84"></canvas><div id="regionMap"></div><div id="selection"></div><i id="cursor"></i></div>
+
+<p id="rangeLabel"></p><button id="editPreview">Preview edited selection</button><details id="precise"><summary>Precise timing</summary><label>Cursor (seconds) <input id="cutTime" type="number" min="0" step=".001"></label><div class="bounds"><label>Start (seconds)<input type="number" id="startTime" step=".001"></label>
+<label>End (seconds)<input type="number" id="endTime" step=".001"></label></div>
+<label>Trim start <input type="range" id="startRange" step="1"></label>
+<label>Trim end <input type="range" id="endRange" step="1"></label>
+</details><p>Tap the waveform or enter the exact cursor time. A merge includes the gap between the two parts.</p>
+<div class="actions"><button id="split">Split at cursor</button><button id="merge">Merge with next</button></div><details><summary>Recover or replace audio</summary><button id="missingRegion">Add expression in selected gap</button> <button id="defer">Defer this region</button><button id="reset">Reset all cuts</button><button id="redoExpression">Record expression again</button></details><button id="undo">Undo edit</button> <button id="doneEditing" class="btn primary">Done editing</button></dialog>
+<details id="moreReview"><summary>More options</summary><details><summary>Optional pronunciation assistance</summary><p id="chunkInfo"></p><button id="setChunk">Mark rehearsal split at cursor or midpoint</button> <button id="catalogPairs" hidden>Listen to and verify starter chain pairs</button> <button id="hearChunks">Preview chunks</button></details><details id="sequenceTools"><summary>Learning order</summary><ol id="retained"></ol><button id="previewOrder">Play retained sequence in order</button></details>
+
+<details id="compilerTools"><summary>More review options</summary><button id="dropRest">Exclude all remaining</button>
+<button id="retryOffline" hidden>Retry on this device</button><button id="hostText" hidden>Suggest from authorized public text</button></details></details>
+</section></div></div>
+<div id="approval" hidden><h2>What will learners hear?</h2>
+<label>Contribution title <input id="pubTitle" maxlength="100"></label>
+
+<p id="selectionSummary"></p>
+<label><input id="approve" type="checkbox"> I approve these expressions, cues, rehearsal boundaries and spoken context for the recorded audience.<span id="catalogCheck"></span></label><p></p>
+<button id="backReview">Back to review</button> <button class="primary" id="toPublish">Prepare learner preview</button></div>
+<div id="publication" hidden><h2>Publish to the audio library.</h2><p id="summary"></p><ol id="summaryList"></ol>
+<button id="backApproval">Back to review</button> <button class="primary" id="publish">Publish lesson</button></div>
+<dialog id="success" class="confirm" aria-labelledby="publishedTitle" hidden><div class="seal big">✓</div><h2 class="title-lg" id="publishedTitle">Lesson published.</h2><p id="publishedCount"></p>
+<button id="switchAfterPublish" class="btn primary wide xl" hidden>Switch to Learner</button><a id="openLesson" href="/library.html">Preview published learner experience</a><a href="/home.html#contributions">My Contributions</a><a href="/studio.html">Add another contribution</a></dialog>
+<dialog class="sheet" id="groupSheet" aria-labelledby="groupHeading"><h2 id="groupHeading">Review together</h2><p id="groupProgress" role="status"></p><strong id="groupRoman"></strong><p id="groupMeaning"></p><ul id="groupUnits"></ul><ol id="groupHeard"></ol><button id="groupSkip">Leave this expression for later</button> <button id="groupApply" class="primary" hidden>Approve reviewed material</button> <button id="groupClose">Return to editing</button></dialog>
+<p role="status" id="status"></p><div id="saveBar" hidden><button id="saveDraft">Save draft</button> <span id="saved" aria-live="polite"></span> · <a href="/home.html#contributions">My Contributions</a></div><button id="discard" hidden>Discard draft</button></section>
+<footer class="site-footer">Learn the way you learned to speak.</footer></main>
+<script src="/js/listenMode.js"></script><script src="/js/studioGuide.js"></script><script src="/js/capture.js"></script><script src="/js/annotation.js"></script><script src="/js/excerptEditor.js"></script><script src="/js/roomShell.js"></script><script src="/js/demoRole.js"></script><script src="/js/studio.js"></script></body></html>
